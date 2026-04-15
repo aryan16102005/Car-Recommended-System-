@@ -1,0 +1,13 @@
+{
+    "aryanpanchal": {
+        "password": "aryan123",
+        "email": "ap2541917@gmail.com",
+        "preferences": {
+            "budget_max": 2300000,
+            "fuel_type": "Diesel",
+            "transmission": "Automatic",
+            "body_type": "SUV",
+            "brand": "Hyundai"
+        }
+    }
+}

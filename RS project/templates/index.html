@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSense | Premium Car Recommendations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-car-side"></i>
+            <span>AutoSense</span>
+        </div>
+        <div class="nav-actions">
+            {% if user %}
+                <div class="user-profile">
+                    <span>Welcome, <strong>{{ session.username }}</strong></span>
+                    <a href="/profile" class="btn btn-outline" style="margin-left: 1rem;"><i class="fa-solid fa-gear"></i> Preferences</a>
+                    <a href="/logout" class="btn btn-primary" style="margin-left: 0.5rem;"><i class="fa-solid fa-sign-out-alt"></i></a>
+                </div>
+            {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary" style="margin-left: 0.5rem;">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <script>
+        // Pass user data to JS if logged in
+        window.USER_PREFERENCES = {{ user.preferences|tojson|safe if user and user.preferences else 'null' }};
+    </script>
+
+    <main class="container">
+        <aside class="sidebar filters">
+            <div class="filter-header">
+                <h3>Filters</h3>
+                <button id="resetFilters" class="btn-text">Reset</button>
+            </div>
+            
+            <div class="filter-group">
+                <label>Max Budget (₹)</label>
+                <div class="range-display">₹<span id="budgetValue">20,00,000</span>+</div>
+                <input type="range" id="budgetRange" min="400000" max="5000000" step="100000" value="5000000">
+            </div>
+
+            <div class="filter-group">
+                <label>Fuel Type</label>
+                <select id="fuelType">
+                    <option value="All">All Types</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Transmission</label>
+                <div class="btn-group" id="transmissionGroup">
+                    <button class="btn-option active" data-value="All">All</button>
+                    <button class="btn-option" data-value="Manual">Manual</button>
+                    <button class="btn-option" data-value="Automatic">Auto</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Body Type</label>
+                <select id="bodyType">
+                    <option value="All">All Types</option>
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label>Brand</label>
+                <select id="brand">
+                    <option value="All">All Brands</option>
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Seating Capacity</label>
+                <div class="btn-group" id="seatsGroup">
+                    <button class="btn-option active" data-value="All">All</button>
+                    <button class="btn-option" data-value="5">5</button>
+                    <button class="btn-option" data-value="6">6</button>
+                    <button class="btn-option" data-value="7">7</button>
+                </div>
+            </div>
+            
+            <button id="applyFilters" class="btn btn-primary w-100 mt-2">Apply Filters</button>
+        </aside>
+
+        <div class="results-area">
+            <div class="results-header">
+                <div>
+                    <h2>Recommended for You</h2>
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search by name, brand, or model..." list="carSuggestions">
+                            <datalist id="carSuggestions">
+                                <!-- Populated by JS -->
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="sort-by">
+                    <label>Sort by:</label>
+                    <select id="sortBy">
+                        <option value="relevance">Relevance</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <div id="loading" class="loading-state hidden">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Finding the perfect cars for you...</p>
+            </div>
+            <div class="car-grid" id="carGrid">
+                <!-- Car cards populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Car Details -->
+    <div id="carModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

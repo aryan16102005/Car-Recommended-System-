@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalize Your Profile | AutoSense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 2.5rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+        .profile-container h2 { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .form-section { margin-bottom: 2rem; }
+        .form-section h3 { font-size: 1.1rem; margin-bottom: 1.2rem; color: var(--text-light); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; }
+        .form-group select, .form-group input { 
+            width: 100%; padding: 0.8rem; border-radius: 8px; 
+            border: 1px solid var(--border); background: var(--bg-main); 
+            color: var(--text-main); 
+        }
+        .save-btn { 
+            width: 100%; padding: 1.2rem; margin-top: 1rem; 
+            border: none; border-radius: 10px; background: var(--primary); 
+            color: white; font-weight: 700; cursor: pointer; font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Personalize Your Profile</h2>
+        <form method="POST">
+            <div class="form-section">
+                <h3>Your Preferences</h3>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label>Maximum Budget (INR)</label>
+                    <input type="number" name="budget_max" value="{{ user.preferences.budget_max }}" step="50000">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Fuel</label>
+                        <select name="fuel_type">
+                            <option value="All" {% if user.preferences.fuel_type == 'All' %}selected{% endif %}>Any</option>
+                            <option value="Petrol" {% if user.preferences.fuel_type == 'Petrol' %}selected{% endif %}>Petrol</option>
+                            <option value="Diesel" {% if user.preferences.fuel_type == 'Diesel' %}selected{% endif %}>Diesel</option>
+                            <option value="Electric" {% if user.preferences.fuel_type == 'Electric' %}selected{% endif %}>Electric</option>
+                            <option value="CNG" {% if user.preferences.fuel_type == 'CNG' %}selected{% endif %}>CNG</option>
+                            <option value="Hybrid" {% if user.preferences.fuel_type == 'Hybrid' %}selected{% endif %}>Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Transmission</label>
+                        <select name="transmission">
+                            <option value="All" {% if user.preferences.transmission == 'All' %}selected{% endif %}>Any</option>
+                            <option value="Manual" {% if user.preferences.transmission == 'Manual' %}selected{% endif %}>Manual</option>
+                            <option value="Automatic" {% if user.preferences.transmission == 'Automatic' %}selected{% endif %}>Automatic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Body Type</label>
+                        <select name="body_type">
+                            <option value="All" {% if user.preferences.body_type == 'All' %}selected{% endif %}>Any</option>
+                            <option value="SUV" {% if user.preferences.body_type == 'SUV' %}selected{% endif %}>SUV</option>
+                            <option value="Hatchback" {% if user.preferences.body_type == 'Hatchback' %}selected{% endif %}>Hatchback</option>
+                            <option value="Sedan" {% if user.preferences.body_type == 'Sedan' %}selected{% endif %}>Sedan</option>
+                            <option value="MUV" {% if user.preferences.body_type == 'MUV' %}selected{% endif %}>MUV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Favorite Brand</label>
+                        <select name="brand">
+                            <option value="All" {% if user.preferences.brand == 'All' %}selected{% endif %}>Any</option>
+                            <option value="Tata" {% if user.preferences.brand == 'Tata' %}selected{% endif %}>Tata</option>
+                            <option value="Mahindra" {% if user.preferences.brand == 'Mahindra' %}selected{% endif %}>Mahindra</option>
+                            <option value="Maruti" {% if user.preferences.brand == 'Maruti' %}selected{% endif %}>Maruti</option>
+                            <option value="Hyundai" {% if user.preferences.brand == 'Hyundai' %}selected{% endif %}>Hyundai</option>
+                            <option value="Toyota" {% if user.preferences.brand == 'Toyota' %}selected{% endif %}>Toyota</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="save-btn">Save Preferences & Get Recommendations</button>
+        </form>
+    </div>
+</body>
+</html>
